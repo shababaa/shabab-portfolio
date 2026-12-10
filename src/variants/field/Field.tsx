@@ -68,6 +68,7 @@ export function Field() {
 
   const job = experience.find((item) => item.id === selected)
   const project = featured.find((item) => item.id === selected)
+  const reading = selected === 'reading'
 
   return (
     <main className="field">
@@ -131,7 +132,7 @@ export function Field() {
         ref={note}
         className="field__note"
         tabIndex={0}
-        aria-label={job ? `${job.org} experience` : project ? `${project.name} project` : 'Personal note'}
+        aria-label={job ? `${job.org} experience` : project ? `${project.name} project` : reading ? 'Currently reading' : 'Personal note'}
       >
         <div className="note__content" aria-live="polite" aria-atomic="true">
           {job ? (
@@ -159,11 +160,29 @@ export function Field() {
                 GitHub
               </a>
             </>
+          ) : reading ? (
+            <>
+              <p className="note__kicker">Currently reading</p>
+              <div className="reading-grid">
+                {profile.reading.map((book) => (
+                  <figure key={book.title} className="reading-card">
+                    <img src={book.cover} alt="" />
+                    <figcaption>{book.title}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
           ) : (
             <>
               <p className="note__kicker">Personal note</p>
               <h2>{profile.personalNote.title}</h2>
-              <p className="note__personal">{profile.personalNote.body}</p>
+              <p className="note__personal">
+                Beyond engineering, I spend my time with{' '}
+                <button className="note__inline-link" type="button" onClick={() => setSelected('reading')}>
+                  sprawling stories
+                </button>
+                , peaceful hikes, and the occasional machine learning rabbit hole.
+              </p>
             </>
           )}
         </div>

@@ -11,7 +11,7 @@ export const profile = {
   schoolLocation: 'Waterloo, Canada',
   school: 'University of Waterloo',
   degree: 'Bachelor of Applied Science, Management Engineering',
-  grad: 'Expected Apr 2029',
+  grad: '2029',
   coursework: [
     'Data Structures and Algorithms',
     'Databases and Software Design',
@@ -28,11 +28,16 @@ export const profile = {
   resume: '/Simon_Akhter_Resume.pdf',
   availability: 'Open to software engineering internships',
   now: 'Building UHN Research’s intranet at Princess Margaret Cancer Centre.',
-  notes: ['I like writing and hiking.', "I'm learning machine learning."],
+  notes: ['Beyond engineering, I spend my time with sprawling stories, peaceful hikes, and the occasional machine learning rabbit hole.'],
   personalNote: {
     title: 'A little about me.',
-    body: "I like writing and hiking. Lately, I'm learning machine learning.",
+    body: "Beyond engineering, I spend my time with sprawling stories, peaceful hikes, and the occasional machine learning rabbit hole.",
   },
+  reading: [
+    { title: 'The Stormlight Archive', cover: '/stormlight-archive.png' },
+    { title: 'The Lord of the Rings', cover: '/lord-of-the-rings.png' },
+    { title: 'Red Rising', cover: '/red-rising.png' },
+  ],
 }
 
 export const stats = [

@@ -237,6 +237,48 @@
   color: var(--strong);
 }
 
+.note__inline-link {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.note__inline-link:hover {
+  color: var(--mark);
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-top: 1.5rem;
+}
+
+.reading-card {
+  margin: 0;
+}
+
+.reading-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--hover);
+}
+
+.reading-card figcaption {
+  margin-top: 0.65rem;
+  color: var(--strong);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
 .field__note ul {
   margin: 1rem 0 0;
   padding: 0;
@@ -330,6 +372,15 @@
 
   .note__personal {
     font-size: 1.35rem;
+  }
+
+  .reading-grid {
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .reading-card figcaption {
+    font-size: 0.62rem;
   }
 }
 
