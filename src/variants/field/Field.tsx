@@ -4,7 +4,10 @@ import { experience, profile, projects } from '../../data/profile'
 import { useTheme } from '../../lib/hooks'
 import './field.css'
 
-const featured = projects.filter((project) => project.featured)
+const featuredIds = ['chalktrace', 'vectorforge', 'market', 'docuedit', 'skylink']
+const featured = featuredIds
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project): project is (typeof projects)[number] => Boolean(project))
 
 const index = [
   ...experience.map((job) => ({
