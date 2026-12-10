@@ -1,6 +1,6 @@
 # Simon Akhter — portfolio
 
-Ascent: start at 12,000 ft, scroll down through recent work. Hover or click a project to open it on the right. Resume stays pinned with location.
+A one-screen field note. Select a job or project to replace the open note; use the up/down arrow keys to move through the index. Select the same entry again or press Escape to return to the personal note. On phones, only the note area scrolls.
 
 ```bash
 npm install

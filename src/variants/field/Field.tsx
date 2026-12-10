@@ -1,0 +1,170 @@
+import { useEffect, useRef, useState } from 'react'
+import { ThemeToggle } from '../../components/ThemeToggle'
+import { experience, profile, projects } from '../../data/profile'
+import { useTheme } from '../../lib/hooks'
+import './field.css'
+
+const featured = projects.filter((project) => project.featured)
+
+const index = [
+  ...experience.map((job) => ({
+    id: job.id,
+    label: job.short,
+    when: job.when,
+    group: 'Work' as const,
+  })),
+  ...featured.map((project) => ({
+    id: project.id,
+    label: project.name,
+    when: project.year,
+    group: 'Projects' as const,
+  })),
+]
+
+export function Field() {
+  const { theme, toggle } = useTheme()
+  const [selected, setSelected] = useState<string | null>(null)
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({})
+  const note = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (note.current) note.current.scrollTop = 0
+  }, [selected])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target
+      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return
+      }
+      if (event.key === 'Escape') {
+        setSelected(null)
+        return
+      }
+      // Leave arrow keys inside the note available for scrolling its content.
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (target instanceof HTMLElement && target.closest('.field__note')) return
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      event.preventDefault()
+      const ids = index.map((row) => row.id)
+      const current = selected ? ids.indexOf(selected) : -1
+      const delta = event.key === 'ArrowDown' ? 1 : -1
+      const next =
+        current === -1
+          ? delta > 0
+            ? 0
+            : ids.length - 1
+          : (current + delta + ids.length) % ids.length
+      const id = ids[next]
+      setSelected(id)
+      buttons.current[id]?.focus({ preventScroll: true })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selected])
+
+  const job = experience.find((item) => item.id === selected)
+  const project = featured.find((item) => item.id === selected)
+
+  return (
+    <main className="field">
+      <header className="field__side">
+        <div>
+          <h1>{profile.name}</h1>
+          <p className="field__meta">
+            Management Engineering, Waterloo · {profile.grad} · {profile.location}
+          </p>
+          {profile.notes.map((line) => (
+            <p key={line} className="field__line">
+              {line}
+            </p>
+          ))}
+        </div>
+
+        <nav className="index" aria-label="Work and projects">
+          {index.map((row, i) => {
+            const showGroup = i === 0 || index[i - 1].group !== row.group
+            const open = selected === row.id
+            return (
+              <div key={row.id} className="index__row">
+                {showGroup && <p className="index__group">{row.group}</p>}
+                <button
+                  type="button"
+                  ref={(node) => {
+                    buttons.current[row.id] = node
+                  }}
+                  className={open ? 'is-open' : undefined}
+                  aria-current={open ? 'true' : undefined}
+                  aria-controls="field-note"
+                  onClick={() => setSelected((current) => (current === row.id ? null : row.id))}
+                >
+                  <span>{row.label}</span>
+                  <span className="index__when">{row.when}</span>
+                </button>
+              </div>
+            )
+          })}
+        </nav>
+      </header>
+
+      <div className="field__corner">
+        <nav className="field__links" aria-label="Contact">
+          <a href={profile.resume} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </nav>
+        <ThemeToggle theme={theme} onToggle={toggle} />
+      </div>
+
+      <section
+        id="field-note"
+        ref={note}
+        className="field__note"
+        tabIndex={0}
+        aria-label={job ? `${job.org} experience` : project ? `${project.name} project` : 'Personal note'}
+      >
+        <div className="note__content" aria-live="polite" aria-atomic="true">
+          {job ? (
+            <>
+              <p className="note__kicker">{job.title}</p>
+              <h2>{job.org}</h2>
+              <p className="note__when">
+                {job.when} · {job.where}
+              </p>
+              <p>{job.summary}</p>
+              <ul>
+                {job.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </>
+          ) : project ? (
+            <>
+              <p className="note__kicker">Project</p>
+              <h2>{project.name}</h2>
+              <p className="note__when">{project.year}</p>
+              <p>{project.story}</p>
+              <p className="note__metric">{project.metrics.join(' · ')}</p>
+              <a className="note__link" href={project.href} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </>
+          ) : (
+            <>
+              <p className="note__kicker">Personal note</p>
+              <h2>{profile.personalNote.title}</h2>
+              <p className="note__personal">{profile.personalNote.body}</p>
+            </>
+          )}
+        </div>
+      </section>
+    </main>
+  )
+}
