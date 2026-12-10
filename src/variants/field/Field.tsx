@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ThemeToggle } from '../../components/ThemeToggle'
+import { MapBackdrop } from './MapBackdrop'
 import { experience, profile, projects } from '../../data/profile'
 import { useTheme } from '../../lib/hooks'
 import './field.css'
@@ -41,6 +42,54 @@ export function Field() {
   const [selected, setSelected] = useState<string | null>(null)
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({})
   const note = useRef<HTMLElement | null>(null)
+  const field = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const element = field.current
+    if (!element) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    let frame = 0
+    let currentX = 50
+    let currentY = 50
+    let targetX = 50
+    let targetY = 50
+
+    const animate = () => {
+      currentX += (targetX - currentX) * 0.15
+      currentY += (targetY - currentY) * 0.15
+      element.style.setProperty('--map-x', `${currentX}%`)
+      element.style.setProperty('--map-y', `${currentY}%`)
+      if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+        frame = window.requestAnimationFrame(animate)
+      } else {
+        frame = 0
+      }
+    }
+    const onMove = (event: PointerEvent) => {
+      if (motion.matches || !finePointer.matches || event.pointerType === 'touch') return
+      const bounds = element.getBoundingClientRect()
+      targetX = ((event.clientX - bounds.left) / bounds.width) * 100
+      targetY = ((event.clientY - bounds.top) / bounds.height) * 100
+      element.style.setProperty('--map-active', '1')
+      if (!frame) frame = window.requestAnimationFrame(animate)
+    }
+    const onLeave = () => element.style.setProperty('--map-active', '0')
+    const onPreferenceChange = () => {
+      if (motion.matches || !finePointer.matches) onLeave()
+    }
+    element.addEventListener('pointermove', onMove)
+    element.addEventListener('pointerleave', onLeave)
+    motion.addEventListener('change', onPreferenceChange)
+    finePointer.addEventListener('change', onPreferenceChange)
+    return () => {
+      element.removeEventListener('pointermove', onMove)
+      element.removeEventListener('pointerleave', onLeave)
+      motion.removeEventListener('change', onPreferenceChange)
+      finePointer.removeEventListener('change', onPreferenceChange)
+      window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   useEffect(() => {
     if (note.current) note.current.scrollTop = 0
@@ -83,7 +132,8 @@ export function Field() {
   const reading = selected === 'reading'
 
   return (
-    <main className="field">
+    <main className="field" ref={field}>
+      <MapBackdrop />
       <header className="field__side">
         <div>
           <h1>{profile.name}</h1>
