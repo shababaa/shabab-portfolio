@@ -52,7 +52,6 @@
 }
 
 .field__meta,
-.field__line,
 .index__group,
 .index__when,
 .note__kicker,
@@ -74,6 +73,7 @@
   margin: 0.2rem 0 0;
   max-width: 22rem;
   color: var(--text);
+  font-family: Fraunces, Georgia, serif;
   font-size: 0.92rem;
   line-height: 1.45;
 }
@@ -101,9 +101,9 @@
 }
 
 .index button {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  gap: 0.75rem;
   width: 100%;
   padding: 0.38rem 0.45rem;
   border: 0;
@@ -116,11 +116,19 @@
   align-items: baseline;
 }
 
-.index button > span:first-child {
+.index__label,
+.index__description {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.index__description {
+  color: var(--dim);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  line-height: 1.7;
 }
 
 .index button:hover,
@@ -138,6 +146,17 @@
   color: var(--dim);
   font-size: 0.68rem;
   line-height: 1.7;
+}
+
+@media (max-width: 1200px) {
+  .index button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .index__description {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 .field__corner {

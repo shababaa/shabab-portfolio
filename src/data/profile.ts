@@ -28,10 +28,10 @@ export const profile = {
   resume: '/Simon_Akhter_Resume.pdf',
   availability: 'Open to software engineering internships',
   now: 'Building UHN Research’s intranet at Princess Margaret Cancer Centre.',
-  notes: ['Beyond engineering, I spend my time with sprawling stories, peaceful hikes, and the occasional machine learning rabbit hole.'],
+  notes: ["SWE @ UHN, prev @ Zomp, Code Ninjas, seeking summer 2027 internships in software engineering or machine learning"],
   personalNote: {
     title: 'A little about me.',
-    body: "Beyond engineering, I spend my time with sprawling stories, peaceful hikes, and the occasional machine learning rabbit hole.",
+    body: 'Beyond engineering, I spend my time with sprawling stories, peaceful hikes, and the occasional machine learning rabbit hole.',
   },
   reading: [
     { title: 'The Stormlight Archive', cover: '/stormlight-archive.png' },

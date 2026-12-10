@@ -5,6 +5,16 @@ import { useTheme } from '../../lib/hooks'
 import './field.css'
 
 const featuredIds = ['chalktrace', 'vectorforge', 'market', 'docuedit', 'skylink']
+const oneLiners: Record<string, string> = {
+  uhn: 'Building UHN Research’s intranet for over 5000 researchers and scientists.',
+  zomp: 'Making documentation faster to publish and easier to search.',
+  codeninjas: 'Making student check-ins faster and more reliable.',
+  chalktrace: 'Finding handwritten ideas and explanations in lecture videos.',
+  vectorforge: 'Searching code and documents by meaning at scale.',
+  market: 'Building a durable database engine from scratch in Go.',
+  docuedit: 'Turning code into collaborative, editable documentation.',
+  skylink: 'Catching flight-planning regressions in a simulated drone fleet.',
+}
 const featured = featuredIds
   .map((id) => projects.find((project) => project.id === id))
   .filter((project): project is (typeof projects)[number] => Boolean(project))
@@ -13,12 +23,14 @@ const index = [
   ...experience.map((job) => ({
     id: job.id,
     label: job.short,
+    description: oneLiners[job.id],
     when: job.when,
     group: 'Work' as const,
   })),
   ...featured.map((project) => ({
     id: project.id,
     label: project.name,
+    description: oneLiners[project.id],
     when: project.year,
     group: 'Projects' as const,
   })),
@@ -102,7 +114,8 @@ export function Field() {
                   aria-controls="field-note"
                   onClick={() => setSelected((current) => (current === row.id ? null : row.id))}
                 >
-                  <span>{row.label}</span>
+                  <span className="index__label">{row.label}</span>
+                  <span className="index__description">{row.description}</span>
                   <span className="index__when">{row.when}</span>
                 </button>
               </div>
